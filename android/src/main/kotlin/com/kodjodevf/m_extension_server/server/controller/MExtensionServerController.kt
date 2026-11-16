@@ -35,13 +35,14 @@ class MExtensionServerController(
         override fun serve(session: IHTTPSession): Response =
             when {
                 session.uri == "/dalvik" -> DalvikHandler().serve(session)
+                session.uri == "/setHostMirrors" -> HostMirrorsHandler().serve(session)
                 session.uri.startsWith(ImageProxyHandler.ROUTE_PREFIX) -> ImageProxyHandler().serve(session)
                 session.uri == "/" -> newFixedLengthResponse("MExtensionServer Server Running")
                 session.uri == "/capabilities" ->
                     newFixedLengthResponse(
                         Response.Status.OK,
                         "application/json",
-                        """{"mangayomiMihonBridge":1,"imageProxy":true}""",
+                        """{"mangayomiMihonBridge":1,"imageProxy":true,"hostMirrors":true}""",
                     )
                 session.uri == "/stop" -> {
                     newFixedLengthResponse("Server stopping").also {

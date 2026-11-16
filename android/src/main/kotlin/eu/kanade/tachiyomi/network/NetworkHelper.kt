@@ -24,6 +24,7 @@ class NetworkHelper(
             OkHttpClient
                 .Builder()
                 .cookieJar(cookieJar)
+                .addInterceptor(HostMirrors.interceptor)
                 .addInterceptor(UncaughtExceptionInterceptor())
                 .addInterceptor(UserAgentInterceptor(::userAgentFor))
                 .addInterceptor(
